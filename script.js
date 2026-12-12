@@ -341,7 +341,7 @@ window.addEventListener("scroll",function(){window.__revQ||(window.__revQ=!0,req
         media = document.createElement("img");
         media.src = optimizeImg(item.src, 320, 55);
         media.alt = "";
-        media.loading = "lazy";
+        media.loading = "eager";
         media.decoding = "async";
         btn.appendChild(media);
       }
@@ -422,7 +422,7 @@ window.addEventListener("scroll",function(){window.__revQ||(window.__revQ=!0,req
       media = document.createElement("img");
       media.src = optimizeImg(item.src, 320, 55);
       media.alt = "";
-      media.loading = "lazy";
+      media.loading = "eager";
       media.decoding = "async";
       btn.appendChild(media);
     }
@@ -981,8 +981,11 @@ window.addEventListener("scroll",function(){window.__revQ||(window.__revQ=!0,req
     RETRY_DELAYS.forEach(function (delay) {
       setTimeout(function () {
         if (!document.body.contains(img)) return;
+        // Still loading (e.g. a lazy thumb not fetched yet) - wait for
+        // the next tick instead of restarting the load over and over.
+        if (!img.complete) return;
         // Already loaded a real (wide) screenshot ? nothing left to fix.
-        if (img.complete && img.naturalWidth && !isPlaceholder(img)) return;
+        if (img.naturalWidth && !isPlaceholder(img)) return;
         reload(img, base);
       }, delay);
     });
