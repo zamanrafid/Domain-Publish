@@ -503,8 +503,8 @@ img,video,iframe,canvas{max-width:100%}
 }
 footer{background:var(--bg);color:var(--text)}
 .hero h1.hero-headline{color:rgba(245,240,226,0.97)}
-.hero .grad-blue{color:#7AB894;-webkit-text-fill-color:#7AB894;filter:drop-shadow(0 1px 16px rgba(122,184,148,0.4))}
-.hero .grad-cyan{color:#8FBBAE;-webkit-text-fill-color:#8FBBAE;filter:drop-shadow(0 1px 16px rgba(143,187,174,0.35))}
+.hero .grad-blue{color:#34D399;-webkit-text-fill-color:#34D399;filter:drop-shadow(0 2px 18px rgba(52,211,153,0.45))}
+.hero .grad-cyan{color:#38BDF8;-webkit-text-fill-color:#38BDF8;filter:drop-shadow(0 2px 18px rgba(56,189,248,0.45))}
 .hero .grad-pink{color:#E0A47A;-webkit-text-fill-color:#E0A47A;filter:drop-shadow(0 1px 16px rgba(224,164,122,0.4))}
 .hero .hero-mesh,.hero .pfp-glow{mix-blend-mode:screen}
 .hero .scroll-ind .mouse{border-color:rgba(245,240,226,0.3)}
